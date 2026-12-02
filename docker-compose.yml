@@ -1,0 +1,9 @@
+services:
+  db:
+    image: postgres:16-alpine
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: tickets
+      POSTGRES_PASSWORD: tickets_pass
+      POSTGRES_DB: tickets_db

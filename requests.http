@@ -1,0 +1,48 @@
+@baseUrl = http://localhost:3000/tickets
+@id = 00000000-0000-0000-0000-000000000000
+
+### Створення
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Концерт симфонічного оркестру",
+  "price": 850.00,
+  "venue": "Палац Україна",
+  "sector": 3,
+  "seatNumber": 15
+}
+
+### Створення
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Матч Динамо - Шахтар",
+  "price": 300.00,
+  "venue": "НСК Олімпійський",
+  "sector": 12,
+  "seatNumber": 7,
+  "isSold": false
+}
+
+### Усі квитки (новіші першими)
+GET {{baseUrl}}
+
+### Отримання за id
+GET {{baseUrl}}/{{id}}
+
+### Оновлення
+PATCH {{baseUrl}}/{{id}}
+Content-Type: application/json
+
+{
+  "price": 900,
+  "isSold": true
+}
+
+### Видалення
+DELETE {{baseUrl}}/{{id}}
+
+### Неіснуючий id (404)
+GET {{baseUrl}}/11111111-1111-1111-1111-111111111111
